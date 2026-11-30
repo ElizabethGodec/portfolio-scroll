@@ -22,11 +22,11 @@ Keep each photo under about 500 KB so the site loads quickly.
 
 ## Putting it online with GitHub Pages (free)
 1. On GitHub, create a new **public** repository. If named `yourusername.github.io`, the site will live at that address.
-   You can use any other name (for example `portfolio-desktop`), and the site will be at `yourusername.github.io/portfolio-desktop`.
+   Can use any other name (for example `portfolio-desktop`), and the site will be at `yourusername.github.io/portfolio-desktop`.
 2. Click **Add file → Upload files**, drag in everything **inside** this folder, and click **Commit**.
 3. Go to **Settings → Pages**. Set Source to "Deploy from a branch", choose branch `main` and folder `/ (root)`, then click Save.
-4. Your site goes live within a minute or two.
+4. Site goes live within a minute or two.
 
 ## Adding a custom domain later
 Buy a domain (from somewhere like Namecheap or Squarespace Domains). Then go to **Settings → Pages → Custom domain**,
-type it in, and follow GitHub's DNS instructions. You don't need to change anything in the site's code.
+type it in, and follow GitHub's DNS instructions. Don't need to change anything in the site's code.
