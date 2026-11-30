@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Godec · Portfolio</title>
+<meta name="description" content="Elizabeth (Liz) Godec — New Media Interactive Development student at RIT. Front-end development, visual design and storytelling.">
+<meta property="og:title" content="Elizabeth Godec · Portfolio">
+<meta property="og:description" content="New Media Interactive Development @ RIT — design, front-end development and storytelling.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Layout 1 — single scrolling page */
+.hero{min-height:100svh;display:grid;place-items:center;padding:90px max(5vw,16px) 60px;position:relative}
+.hero-inner{position:relative;width:min(1180px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
+.hero .shot{width:min(100%,300px);justify-self:end;transform:rotate(-4deg)}
+.hero .shot img{aspect-ratio:5/6}
+.hero .side{display:grid;gap:22px;justify-items:start}
+.hero .jazz{width:min(100%,220px);transform:rotate(3deg)}
+.hero .jazz img{aspect-ratio:1}
+.hero .np-win{width:min(100%,280px)}
+.hero .cta{grid-column:1/-1}
+.scroll-cue{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-size:13px;color:var(--ink-soft);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media(max-width:980px){.hero-inner{grid-template-columns:1fr}.hero .shot{justify-self:center;order:2;width:240px}.hero .side{order:3;justify-items:center;grid-auto-flow:column}.hero .jazz{width:160px}}
+@media(max-width:600px){.hero .side{grid-auto-flow:row}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div></div>
+
+<header class="menubar">
+  <span data-icon="logo" style="color:var(--accent);display:flex"></span>
+  <span class="hello">Hi! I'm Liz :)</span>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#portfolio">Portfolio</a><a href="#more">Fun facts</a><a href="#contact">Contact</a></nav>
+  <div class="right"><span class="stat" data-icon="wifi" style="display:flex"></span><span class="stat" data-icon="batt" style="display:flex"></span><span id="clock"></span></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-inner">
+    <figure class="win photo shot popin" style="margin:0;animation-delay:.2s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">aboutMe.png</span></div>
+      <div class="win-body"><img data-img="headshot" alt="Portrait of Elizabeth Godec"></div></figure>
+    <div>
+      <h1 class="name"><span>Elizabeth</span><span class="sel">Godec<i></i><i></i><i></i><i></i></span></h1>
+      <p class="tagline" data-type="tagline"></p>
+      <div class="pills cta"><a class="pill primary" href="#portfolio">See my work</a><a class="pill" href="#about">About me</a><a class="pill" data-href="resume" target="_blank" rel="noopener">Resume</a><a class="pill" href="#contact">Contact</a></div>
+    </div>
+    <div class="side">
+      <figure class="win photo jazz popin" style="margin:0;animation-delay:.45s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">jazzy.jpg</span></div>
+        <div class="win-body"><img data-img="jazzy" alt="My cat Jazzy"></div></figure>
+      <div class="win np-win popin" style="animation-delay:.7s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span>Now playing</span></div><div data-render="nowplaying"></div></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">scroll ↓</div>
+</section>
+
+<section class="band" id="about"><div class="wrap">
+  <div class="head"><h2>About me</h2><p>Designer, developer, storyteller — and proud cat mom.</p></div>
+  <div class="about-grid">
+    <div class="win reveal"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">aboutMe.txt</span></div><div class="win-body" data-render="about"></div></div>
+    <div class="photos">
+      <figure class="win photo reveal" style="margin:0"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">me.png</span></div><div class="win-body"><img data-img="headshot" alt="Elizabeth Godec" style="aspect-ratio:5/6"></div></figure>
+      <figure class="win photo reveal" style="margin:0"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">event.jpg</span></div><div class="win-body"><img data-img="team" alt="Elizabeth with her event team" style="aspect-ratio:4/3"></div></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="skills" style="padding-inline:0"><div class="wrap" style="padding-inline:max(5vw,16px)">
+  <div class="head"><h2>Skills</h2><p>Where visual design meets front-end code.</p></div></div>
+  <div data-render="marquee"></div>
+  <div class="wrap" style="padding-inline:max(5vw,16px)" data-render="skills"></div>
+</section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="head"><h2>Experience</h2><p>Event marketing, social media and video production.</p></div>
+  <div class="win reveal"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">experience.app</span></div><div class="win-body" data-render="experience"></div></div>
+</div></section>
+
+<section class="band" id="portfolio"><div class="wrap">
+  <div class="head"><h2>Portfolio</h2><p>Selected design and development projects.</p></div>
+  <div data-render="projects"></div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+  <div class="head"><h2>Want to know me a bit more?</h2></div>
+  <div data-render="facts"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="head" style="justify-content:center;text-align:center"><h2>Let's connect</h2></div>
+  <div class="win reveal mail"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span>New Message</span></div><div class="win-body" data-render="contact"></div></div>
+</div></section>
+</main>
+
+<footer>© <span id="year"></span> Elizabeth Godec · Designed &amp; built with lots of blue</footer>
+
+<script src="assets/content.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
