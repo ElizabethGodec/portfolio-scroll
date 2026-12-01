@@ -1,7 +1,7 @@
 /* ==========================================================
-   CONTENT FILE — edit your text here and it updates on every
+   CONTENT FILE — edit text here and it updates on every
    version of the site. Keep the quotes "" and commas , intact.
-   To swap a picture: drop your file into assets/img/ and change
+   To swap a picture: drop file into assets/img/ and change
    the file name below (e.g. "img/headshot.svg" -> "img/headshot.jpg").
    ========================================================== */
 window.SITE = {
@@ -61,16 +61,32 @@ window.SITE = {
 
   /* Projects: copy one { ... } block to add another. Leave link "" to hide the button.
      type: which tab it shows under — ["programming"], ["media"], or ["programming", "media"] for both.
-     Every project always appears under "All". */
+     Every project always appears under "All".
+     The pop-up "details" view uses these extra fields (leave any of them empty "" or [] to hide that section):
+       overview  — a few paragraphs about the project
+       role      — what you did / who you worked with
+       process   — how you approached it
+       outcome   — what came out of it (grade, feedback, what you learned)
+       gallery   — extra images, e.g. ["img/poster-sketch.jpg", "img/poster-detail.jpg"] */
   projects: [
     { title: "Custom Typeface Poster", type: ["media"], file: "jurassicPoster.png", dates: "Mar – Apr 2023", image: "img/poster.svg",
-      tags: ["Typography", "Illustrator", "Two-color design"],
+      tags: ["Typography", "Custom typeface", "Two-color design", "Poster design"],
       summary: "A Jurassic Park poster built around a custom typeface designed with classmates, using only yellow and blue.",
-      points: ["Balanced a bold custom typeface with readability", "Kept a strict two-color visual identity"], link: "" },
+      points: ["Balanced a bold custom typeface with readability", "Kept a strict two-color visual identity"], link: "",
+      overview: [
+        "For this project I designed a poster for \"Jurassic Park\" using a limited two-color palette of yellow and blue.",
+        "The poster is built around a custom typeface that our class created together. My focus was balancing aesthetics and readability while keeping the integrity of the custom typeface and the poster's visual identity."
+      ],
+      role: "", process: "", outcome: "", gallery: [] },
     { title: "Megan Rapinoe Website", type: ["programming"], file: "rapinoeSite.html", dates: "Sept – Nov 2023", image: "img/rapinoe.svg",
       tags: ["HTML5", "CSS3", "Responsive", "Accessibility"],
       summary: "A responsive multi-page tribute site with HTML-rendered infographics and optimized media.",
-      points: ["Responsive layouts across devices", "Descriptive alt text and accessible infographics", "Contrast, alignment and type hierarchy throughout"], link: "" }
+      points: ["Responsive layouts across devices", "Descriptive alt text and accessible infographics", "Contrast, alignment and type hierarchy throughout"], link: "",
+      overview: [
+        "I built a responsive, multi-page website about Megan Rapinoe using HTML5 and CSS3.",
+        "I designed and optimized the site's visuals and media, rendered infographics directly in HTML, and made the site accessible with descriptive alt text. Throughout, I applied core design principles like contrast, alignment and typography to create a cohesive experience across devices."
+      ],
+      role: "", process: "", outcome: "", gallery: [] }
   ],
 
   facts: [

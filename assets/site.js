@@ -1,5 +1,5 @@
 /* Shared behaviour for every layout: content, cursor, clock, animations, windows.
-   You normally won't need to edit this file — text lives in content.js. */
+  Normally won't need to edit this file — text lives in content.js. */
 {
 const S = window.SITE;
 const BASE = document.documentElement.dataset.base || "";          // path to the assets folder
@@ -32,13 +32,37 @@ const R = {
     const count = t => t === "all" ? S.projects.length : S.projects.filter(p => (p.type||[]).includes(t)).length;
     const label = {programming:"Programming", media:"Media"};
     return `<div class="seg" role="group" aria-label="Filter projects">${TYPES.map(([k,l],i) => `<button type="button" data-filter="${k}" aria-pressed="${i===0}">${l}<span>${count(k)}</span></button>`).join("")}</div>
-    <div class="proj-grid">${S.projects.map(p => `<article class="win proj reveal tilt" data-types="${esc((p.type||[]).join(" "))}"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">${esc(p.file)}</span></div>
+    <div class="proj-grid">${S.projects.map((p, i) => `<article class="win proj reveal tilt" data-project="${i}" data-types="${esc((p.type||[]).join(" "))}"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">${esc(p.file)}</span></div>
     <div class="thumb"><img src="${esc(A(p.image))}" alt="${esc(p.title)} preview" loading="lazy">
       <div class="badges">${(p.type||[]).map(t => `<span class="badge ${esc(t)}">${esc(label[t]||t)}</span>`).join("")}</div></div>
     <div class="win-body"><h3>${esc(p.title)}</h3><div class="meta">${esc(p.dates)}</div><p>${esc(p.summary)}</p>
     <ul>${p.points.map(i => `<li>${esc(i)}</li>`).join("")}</ul><div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-    ${p.link ? `<p style="margin-top:16px"><a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener">View project</a></p>` : ""}</div></article>`).join("")}</div>
+    <div class="proj-actions"><button type="button" class="pill primary" data-project-open="${i}">View details</button>
+    ${p.link ? `<a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener">Live project</a>` : ""}</div></div></article>`).join("")}</div>
     <p class="proj-empty" hidden>Nothing here yet — more coming soon.</p>`;
+  },
+  projectDetail: i => {
+    const p = S.projects[i], label = {programming:"Programming", media:"Media"};
+    const imgs = [p.image, ...(p.gallery || [])];
+    const sec = (h, body) => body ? `<section class="pd-sec"><h4>${h}</h4>${body}</section>` : "";
+    const paras = v => (Array.isArray(v) ? v : v ? [v] : []).map(t => `<p>${esc(t)}</p>`).join("");
+    return `<div class="pd-wrap"><div class="pd">
+      <div class="pd-media">
+        <button type="button" class="pd-main" data-zoom aria-label="View image full size"><img src="${esc(A(imgs[0]))}" alt="${esc(p.title)}"><span class="pd-zoom">Click to enlarge</span></button>
+        ${imgs.length > 1 ? `<div class="pd-thumbs">${imgs.map((src, k) => `<button type="button" data-thumb="${esc(A(src))}" aria-label="Image ${k + 1}" ${k ? "" : 'aria-current="true"'}><img src="${esc(A(src))}" alt=""></button>`).join("")}</div>` : ""}
+      </div>
+      <div class="pd-info">
+        <div class="badges static">${(p.type||[]).map(t => `<span class="badge ${esc(t)}">${esc(label[t]||t)}</span>`).join("")}</div>
+        <h3 class="pd-title">${esc(p.title)}</h3>
+        <dl class="pd-meta"><div><dt>When</dt><dd>${esc(p.dates)}</dd></div><div><dt>File</dt><dd>${esc(p.file)}</dd></div>${p.role ? `<div><dt>Role</dt><dd>${esc(p.role)}</dd></div>` : ""}</dl>
+        <p class="pd-lead">${esc(p.summary)}</p>
+        ${sec("Overview", paras(p.overview))}
+        ${sec("What I did", p.points.length ? `<ul>${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "")}
+        ${sec("Process", paras(p.process))}
+        ${sec("Outcome", paras(p.outcome))}
+        ${sec("Tools & skills", `<div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>`)}
+        ${p.link ? `<p><a class="pill primary" href="${esc(p.link)}" target="_blank" rel="noopener">Open live project ↗</a></p>` : ""}
+      </div></div></div>`;
   },
   facts: () => `<div class="notes">${S.facts.map(f => `<div class="note reveal"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join("")}</div>`,
   nowplaying: () => `<div class="np"><div class="art" aria-hidden="true"></div><div><strong>${esc(S.nowPlaying.track)}</strong><small>${esc(S.nowPlaying.sub)}</small></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>`,
@@ -110,6 +134,56 @@ document.addEventListener("click", e => {
     c.hidden = !on; if (on) { shown++; c.classList.add("in"); c.classList.remove("popin"); void c.offsetWidth; c.classList.add("popin"); }
   });
   const empty = wrap.querySelector(".proj-empty"); if (empty) empty.hidden = shown > 0;
+});
+
+/* ---------- project details: Quick Look pop-up (scroll/hybrid) or a window (desktop) ---------- */
+let lastFocus = null;
+const lb = document.createElement("div");
+lb.className = "lb"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Full-size image");
+lb.innerHTML = '<img alt=""><button type="button" class="lb-close" aria-label="Close full-size image">Close</button>';
+const ql = document.createElement("div");
+ql.className = "ql"; ql.hidden = true;
+ql.innerHTML = `<div class="win ql-panel" role="dialog" aria-modal="true" aria-labelledby="ql-title">
+  <div class="win-bar"><div class="lights"><button type="button" data-ql="close" aria-label="Close"></button><i></i><i></i></div>
+  <span class="fname" id="ql-title"></span><div class="ql-nav"><button type="button" data-ql="prev" aria-label="Previous project">‹</button><span class="ql-count"></span><button type="button" data-ql="next" aria-label="Next project">›</button></div></div>
+  <div class="win-body ql-body"></div></div>`;
+document.body.append(ql, lb);
+let qlIndex = 0;
+const lockScroll = on => { document.documentElement.style.overflow = on ? "hidden" : ""; };
+function quickLook(i){
+  qlIndex = (i + S.projects.length) % S.projects.length;
+  ql.querySelector("#ql-title").textContent = S.projects[qlIndex].file;
+  ql.querySelector(".ql-count").textContent = `${qlIndex + 1} of ${S.projects.length}`;
+  const body = ql.querySelector(".ql-body"); body.innerHTML = R.projectDetail(qlIndex); body.scrollTop = 0;
+  if (ql.hidden) { lastFocus = document.activeElement; ql.hidden = false; lockScroll(true); }
+  const panel = ql.querySelector(".ql-panel"); panel.classList.remove("popin"); void panel.offsetWidth; panel.classList.add("popin");
+  ql.querySelector('[data-ql="close"]').focus();
+}
+function closeQL(){ ql.hidden = true; lockScroll(false); lastFocus?.focus?.(); }
+function zoom(src, alt){ lb.querySelector("img").src = src; lb.querySelector("img").alt = alt || ""; lb.hidden = false; lb.querySelector(".lb-close").focus(); }
+function closeLB(){ lb.hidden = true; }
+window.quickLook = quickLook;
+
+document.addEventListener("click", e => {
+  if (e.target.closest(".lb")) { closeLB(); return; }
+  const z = e.target.closest("[data-zoom]"); if (z) { const im = z.querySelector("img"); zoom(im.src, im.alt); return; }
+  const th = e.target.closest("[data-thumb]");
+  if (th) { const wrap = th.closest(".pd-media"); wrap.querySelector(".pd-main img").src = th.dataset.thumb;
+    wrap.querySelectorAll("[data-thumb]").forEach(b => b.toggleAttribute("aria-current", b === th)); return; }
+  const q = e.target.closest("[data-ql]");
+  if (q) { const a = q.dataset.ql; a === "close" ? closeQL() : quickLook(qlIndex + (a === "next" ? 1 : -1)); return; }
+  if (e.target === ql) { closeQL(); return; }
+  const opener = e.target.closest("[data-project-open]") || (!e.target.closest("a,button") && e.target.closest(".proj"));
+  if (opener) { const i = +(opener.dataset.projectOpen ?? opener.dataset.project); window.openProject ? window.openProject(i) : quickLook(i); }
+});
+document.addEventListener("keydown", e => {
+  if (!lb.hidden) { if (e.key === "Escape") closeLB(); return; }
+  if (ql.hidden) return;
+  if (e.key === "Escape") closeQL();
+  if (e.key === "ArrowRight") quickLook(qlIndex + 1);
+  if (e.key === "ArrowLeft") quickLook(qlIndex - 1);
+  if (e.key === "Tab") { const f = [...ql.querySelectorAll("button,a[href]")].filter(x => x.offsetParent); const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
 });
 
 /* ---------- draggable windows ---------- */
